@@ -10,12 +10,11 @@ import SourceList from '../../../components/SourceList';
 import timelineData from '../../../data/timeline-events.json';
 import quizQuestions from '../../../data/quiz-questions.json';
 import { allItems, baseUrl, posts, site, generatedArt, metaDescription, normalizeSearchText } from '../../site-data';
-import { englishPathForTurkishPath } from '../../../data/en-posts';
 import { currentTurkishPosts } from '../../../data/current-updates';
 import { applyContentOverride } from '../../../data/seo-overrides';
 import { applyTrafficOverride } from '../../../data/traffic-overrides';
 import { applyAuthorityOverride } from '../../../data/authority-overrides';
-import { allTurkishPosts } from '../../../lib/content-collections';
+import { allTurkishPosts, englishPathForCanonicalTurkishPath } from '../../../lib/content-collections';
 import { notFound, permanentRedirect } from 'next/navigation';
 
 const siteUrl = baseUrl || 'https://www.odyomuh.net';
@@ -98,7 +97,7 @@ export async function generateMetadata({ params }) {
   const seoTitle = item.seoTitle || item.title;
   const description = metaDescription(item.metaDescription || item.description);
   const canonicalUrl = `${siteUrl}${canonicalPath}`;
-  const englishPath = item.englishPath || englishPathForTurkishPath(canonicalPath);
+  const englishPath = item.englishPath || englishPathForCanonicalTurkishPath(canonicalPath);
   const specialImage = canonicalPath === TIMELINE_PATH
     ? generatedArt.explorerDesk
     : item.title === 'Tarih Quiz' || item.title === 'Ders Notları'
@@ -153,7 +152,7 @@ export default async function ContentPage({ params }) {
 
   const url = `${siteUrl}${item.primaryPath}`;
   const description = metaDescription(item.metaDescription || item.description);
-  const englishPath = item.englishPath || englishPathForTurkishPath(item.primaryPath);
+  const englishPath = item.englishPath || englishPathForCanonicalTurkishPath(item.primaryPath);
   const embeddedFaq = hasEmbeddedFaq(item.contentHtml);
   const embeddedSources = hasEmbeddedSources(item.contentHtml);
 

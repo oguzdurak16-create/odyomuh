@@ -15,10 +15,12 @@ export async function generateMetadata({ params }) {
   const topic = findEnglishTopic(slug);
   if (!topic) return {};
   const canonical = `/en/topic/${topic.slug}`;
+  const languages = { en: canonical, 'x-default': canonical };
+  if (topic.slug === 'middle-east') languages['tr-TR'] = '/gundem/orta-dogu';
   return {
     title: topic.name,
     description: topic.description,
-    alternates: { canonical, languages: { en: canonical, 'x-default': canonical } },
+    alternates: { canonical, languages },
     openGraph: { title: topic.name, description: topic.description, url: canonical, images: [{ url: topic.image, width: 1672, height: 941, alt: topic.name }] },
   };
 }

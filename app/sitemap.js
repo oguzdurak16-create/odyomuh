@@ -65,12 +65,16 @@ export default function sitemap() {
     { url: absolute('/en/archive'), lastModified: englishLatest || undefined, changeFrequency: 'weekly', priority: 0.9, images: [absolute('/generated-global/global-history-hero.webp')] },
     ...englishTopics.map((topic) => {
       const topicPosts = englishPosts.filter((post) => post.topic === topic.slug);
+      const path = `/en/topic/${topic.slug}`;
       return {
-        url: absolute(`/en/topic/${topic.slug}`),
+        url: absolute(path),
         lastModified: latestDate(topicPosts) || undefined,
         changeFrequency: topic.slug === 'middle-east' || topic.slug === 'new-discoveries' ? 'daily' : 'weekly',
         priority: 0.8,
         images: topic.image ? [absolute(topic.image)] : undefined,
+        ...(topic.slug === 'middle-east' ? {
+          alternates: { languages: { 'tr-TR': absolute('/gundem/orta-dogu'), en: absolute(path), 'x-default': absolute(path) } },
+        } : {}),
       };
     }),
     ...englishPolicyPages.map((page) => ({
