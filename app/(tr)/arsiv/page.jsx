@@ -5,7 +5,7 @@ import PostCard from '../../../components/PostCard';
 const siteUrl = baseUrl || 'https://www.odyomuh.net';
 const PAGE_SIZE = 24;
 
-export const metadata = {
+const archiveMetadata = {
   title: 'Tüm Yazılar | Tarih ve Arkeoloji Arşivi',
   description: 'ODYOMUH tarih, arkeoloji, mitoloji, antik teknoloji ve güncel tarihsel arka plan arşivindeki bütün yazılar.',
   alternates: { canonical: '/arsiv' },
@@ -21,12 +21,29 @@ function archiveHref(page) {
   return page <= 1 ? '/arsiv' : `/arsiv?page=${page}`;
 }
 
+function archivePage(params, postCount) {
+  const pageCount = Math.max(1, Math.ceil(postCount / PAGE_SIZE));
+  const requestedPage = Number.parseInt(params?.page || '1', 10);
+  const currentPage = Number.isFinite(requestedPage) ? Math.min(Math.max(requestedPage, 1), pageCount) : 1;
+  return { pageCount, currentPage };
+}
+
+export async function generateMetadata({ searchParams }) {
+  const { currentPage } = archivePage(await searchParams, allTurkishPosts().length);
+  if (currentPage === 1) return archiveMetadata;
+  const canonical = archiveHref(currentPage);
+  return {
+    ...archiveMetadata,
+    title: `Tüm Yazılar · Sayfa ${currentPage} | Tarih ve Arkeoloji Arşivi`,
+    alternates: { canonical },
+    openGraph: { ...archiveMetadata.openGraph, url: canonical },
+  };
+}
+
 export default async function ArchivePage({ searchParams }) {
   const params = await searchParams;
   const allPosts = allTurkishPosts();
-  const pageCount = Math.max(1, Math.ceil(allPosts.length / PAGE_SIZE));
-  const requestedPage = Number.parseInt(params?.page || '1', 10);
-  const currentPage = Number.isFinite(requestedPage) ? Math.min(Math.max(requestedPage, 1), pageCount) : 1;
+  const { pageCount, currentPage } = archivePage(params, allPosts.length);
   const start = (currentPage - 1) * PAGE_SIZE;
   const visiblePosts = allPosts.slice(start, start + PAGE_SIZE);
 
@@ -34,7 +51,7 @@ export default async function ArchivePage({ searchParams }) {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'ODYOMUH Tüm Yazılar',
-    description: metadata.description,
+    description: archiveMetadata.description,
     url: `${siteUrl}${archiveHref(currentPage)}`,
     inLanguage: 'tr-TR',
     isPartOf: { '@type': 'WebSite', name: site.name, url: siteUrl },
