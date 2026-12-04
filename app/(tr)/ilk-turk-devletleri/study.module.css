@@ -1,0 +1,35 @@
+.page{width:min(100% - 32px, 1080px);margin-inline:auto;padding:24px 0 56px;line-height:1.55;overflow-wrap:break-word}
+.crumb{margin-bottom:16px;font-size:.92rem}
+.hero{background:#182e3a;color:#fff;border:1px solid #324b57;border-radius:18px;padding:clamp(20px,5vw,48px)}
+.hero h1{color:#fff;font-size:clamp(2rem,5.5vw,3.4rem);margin:.2em 0;line-height:1.12}
+.hero p{max-width:58ch;margin:.55em 0 .85em}
+.eyebrow{font-weight:700;color:#fbe2a5}
+.jump{display:flex;flex-wrap:wrap;gap:8px}
+.jump a,.action{padding:9px 13px;border-radius:8px;font-weight:700}
+.jump a{color:#fff;border:1px solid #96aeb8;text-decoration:none}
+.jump a:last-child,.action{background:#f4d584;color:#17242a;border:1px solid #b88a31;cursor:pointer}
+.section{margin-top:38px;scroll-margin-top:96px}
+.section h2{line-height:1.2;margin-bottom:10px;font-size:clamp(1.55rem,4vw,2.15rem)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
+.card,.question,.note{border:1px solid color-mix(in srgb,currentColor 24%,transparent);border-radius:12px;padding:14px 16px}
+.card dt{font-size:1.26rem;font-weight:750;scroll-margin-top:100px}
+.card dd{margin:8px 0 0}
+.hint,.explanation{border-inline-start:3px solid #ae7930;padding-inline-start:9px}
+.note{margin:14px 0;background:color-mix(in srgb,#d19a42 12%,transparent)}
+.timeline{list-style:none;margin:18px 0;padding:0}
+.timeline li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:14px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+.timeline span{display:inline-block;background:#182e3a;color:#fff;padding:5px 9px;border-radius:7px;font-weight:700}
+.timeline h3,.timeline p{margin:0}
+.quiz{display:grid;gap:16px}
+.question{margin:0;min-width:0}
+.question legend{padding-inline:5px;font-weight:650}
+.option{display:flex;align-items:center;gap:9px;padding:8px 6px;cursor:pointer}
+.option input{accent-color:#a26a21}
+.explanation,.result{margin:5px 0}
+.result:empty{display:block;height:0;margin:0}
+.action{width:max-content;max-width:100%;font:inherit;font-weight:750}
+.hero a:focus-visible,.action:focus-visible,.result:focus-visible{outline:3px solid #b47738;outline-offset:4px}
+.sources{padding-inline-start:1.3em}
+.sources li{margin:.45em 0}
+@media(max-width:860px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.cards{grid-template-columns:minmax(0,1fr)}.page{width:min(100% - 24px, 1080px)}}

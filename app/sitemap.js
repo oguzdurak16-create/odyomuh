@@ -34,6 +34,7 @@ export default function sitemap() {
   const pages = allItems().filter((item) => item.type === 'PAGE');
 
   const entries = [
+    { url: absolute('/ilk-turk-devletleri'), lastModified: '2026-12-04' },
     { url: absolute('/araclar/tarih-araligi-hesaplama'), lastModified: '2026-11-03', changeFrequency: 'monthly', priority: 0.75 },
     {
       url: siteUrl,

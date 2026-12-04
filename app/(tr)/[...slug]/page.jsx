@@ -16,6 +16,7 @@ import { applyTrafficOverride } from '../../../data/traffic-overrides';
 import { applyAuthorityOverride } from '../../../data/authority-overrides';
 import { allTurkishPosts, englishPathForCanonicalTurkishPath } from '../../../lib/content-collections';
 import { notFound, permanentRedirect } from 'next/navigation';
+import { ongunPath, orunPath, studyPath } from '../../../lib/turk-history-study';
 
 const siteUrl = baseUrl || 'https://www.odyomuh.net';
 const TIMELINE_PATH = '/p/tarih-kronolojisi.html';
@@ -246,6 +247,7 @@ export default async function ContentPage({ params }) {
         {item.image ? <img className="article-cover" src={item.image} alt={item.imageAlt || item.title} width={item.imageWidth || 1672} height={item.imageHeight || 941} fetchPriority="high" decoding="async" /> : null}
           <ImageCredit credit={item.imageCredit} />
           <HtmlContent html={item.contentHtml} imageAlt={item.title} />
+          {(item.primaryPath === orunPath || item.primaryPath === ongunPath) && <p><a href={studyPath}>İlk Türk Devletleri: kronoloji ve 6 soruluk mini test →</a></p>}
 
           {item.faq?.length && !embeddedFaq ? (
             <section className="article-faq" aria-labelledby="article-faq-title">

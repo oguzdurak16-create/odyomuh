@@ -68,6 +68,7 @@ export default function DersNotlariExperience({ posts = [] }) {
           <p className="lessons-eyebrow">Sınav ve tekrar odaklı içerikler</p>
           <h1>Tarih Ders Notları</h1>
           <p>Konulara ayrılmış, anlaşılır ve doğrudan çalışmaya uygun tarih özetleri. Başlık seçerek veya arama yaparak notlara ulaşabilirsin.</p>
+          <p><a href="/ilk-turk-devletleri"><strong>İlk Türk Devletleri: kavramlar, kronoloji ve mini test →</strong></a></p>
           <div className="lessons-stats" aria-label="Ders notları istatistikleri">
             <span><strong>{lessons.length}</strong><small>Ders notu</small></span>
             <span><strong>{availableCategories.length - 1}</strong><small>Konu alanı</small></span>
