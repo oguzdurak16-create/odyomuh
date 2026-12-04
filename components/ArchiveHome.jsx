@@ -24,7 +24,11 @@ export default function ArchiveHome({ language = 'tr' }) {
   const allPosts = en ? allEnglishPosts() : allTurkishPosts();
   const guides = evergreenGuides(allPosts, en ? 'en' : 'tr');
   const lead = allPosts.find((post) => /karahan[-]?tepe/i.test(post.primaryPath)) || guides[0] || allPosts[0];
-  const stories = guides.filter((post) => post.primaryPath !== lead?.primaryPath).slice(0, 6);
+  const stories = guides.filter((post) => post.primaryPath !== lead?.primaryPath).slice(0, en ? 6 : 7);
+  if (en) {
+    const rooftopGuide = allPosts.find((post) => post.primaryPath === '/en/catalhoyuk-rooftop-city-neolithic-life');
+    if (rooftopGuide) stories.splice(3, 0, rooftopGuide);
+  }
   const topics = en ? englishTopics.map((topic) => ({ title: topic.name, href: `/en/topic/${topic.slug}` })) : turkishTopics;
   const archive = en ? '/en/archive' : '/arsiv';
   const search = en ? '/en/search' : '/search';

@@ -99,6 +99,8 @@ const nextConfig = {
         destination: 'https://www.odyomuh.net/:path*',
         permanent: true,
       },
+      { source: '/index.html', destination: '/', permanent: true },
+      { source: '/p/cerez-politikas.html', destination: '/p/cerez-politikasi.html', permanent: true },
       { source: '/search/label/:label', destination: '/label/:label', permanent: true },
       ...uniqueRedirects,
     ];
