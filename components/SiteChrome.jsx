@@ -299,6 +299,7 @@ export default function SiteChrome({ site, pages, labels, children }) {
                   {timelinePage ? <li><a href={timelinePage.primaryPath} {...activeLinkProps(timelinePage.primaryPath)}>Kronoloji</a></li> : null}
                   {quizPage ? <li><a href={quizPage.primaryPath} {...activeLinkProps(quizPage.primaryPath)}>Tarih Quiz</a></li> : null}
                   {notesPage ? <li><a href={notesPage.primaryPath} {...activeLinkProps(notesPage.primaryPath)}>Ders Notları</a></li> : null}
+                  <li><a href="/ilk-turk-devletleri" {...activeLinkProps('/ilk-turk-devletleri')}>Çalışma rehberi</a></li>
                   <li><a href="/gundem/orta-dogu" {...activeLinkProps('/gundem/orta-dogu')}>Gündem</a></li>
                   <li className="nav-dropdown-item">
                     <details className={categoryActive ? 'nav-dropdown is-active' : 'nav-dropdown'}>
@@ -368,6 +369,7 @@ export default function SiteChrome({ site, pages, labels, children }) {
                 {timelinePage ? <a href={timelinePage.primaryPath} onClick={closeMenu} {...activeLinkProps(timelinePage.primaryPath)}><span>Kronoloji</span><small>Zaman çizelgesi</small></a> : null}
                 {quizPage ? <a href={quizPage.primaryPath} onClick={closeMenu} {...activeLinkProps(quizPage.primaryPath)}><span>Tarih Quiz</span><small>Bilgini test et</small></a> : null}
                 {notesPage ? <a href={notesPage.primaryPath} onClick={closeMenu} {...activeLinkProps(notesPage.primaryPath)}><span>Ders Notları</span><small>Konu özetleri</small></a> : null}
+                <a href="/ilk-turk-devletleri" onClick={closeMenu} {...activeLinkProps('/ilk-turk-devletleri')}><span>Çalışma rehberi</span><small>İlk Türk Devletleri</small></a>
                 <a href="/gundem/orta-dogu" onClick={closeMenu} {...activeLinkProps('/gundem/orta-dogu')}><span>Orta Doğu Gündemi</span><small>İran, İsrail, Husiler</small></a>
               </>
             )}
@@ -416,7 +418,7 @@ export default function SiteChrome({ site, pages, labels, children }) {
             <span>{isEnglish ? 'TR' : 'EN'}</span>
             <strong>{isEnglish ? 'Türkçe sürüm' : 'English edition'}</strong>
           </a>
-          <button type="button" onClick={() => setLight((value) => !value)}>
+          <button type="button" onClick={isEnglish ? () => setLight((value) => !value) : toggleTheme}>
             <span aria-hidden="true">{light ? '☾' : '☀'}</span>
             <strong>{light ? (isEnglish ? 'Dark theme' : 'Koyu tema') : (isEnglish ? 'Light theme' : 'Açık tema')}</strong>
           </button>

@@ -17,6 +17,7 @@ import '../neo-ui.css';
 import '../theme-balance.css';
 import '../reading-chrome.css';
 import '../timeline-seo.css';
+import '../tr-refresh.css';
 import { site, pages, baseUrl, generatedArt } from '../site-data';
 import SiteChrome from '../../components/SiteChrome';
 import { themeBootstrap } from '../../lib/theme';

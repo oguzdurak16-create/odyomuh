@@ -1,0 +1,16 @@
+/* Turkish magazine and reading theme; the English edition is independent. */
+html[lang='tr'][data-theme='light'] {
+  --neo-bg:#f5f6f2; --neo-bg-2:#eff2ed; --neo-panel-2:#e8eeea; --neo-text:#172e30; --neo-muted:#52696a;
+  --neo-border:#dce6e2; --neo-border-strong:#c3d4d0; --neo-soft:#375457; --neo-accent-2:#316a70; --neo-accent-soft:#e6f0ee;
+  --text:#172e30; --text-secondary:#52696a; --bg:#f5f6f2; --border:#dce6e2;
+}
+html[lang='tr'] #header .site-title { font-family:var(--font-inter),Arial,sans-serif!important; font-weight:800!important; letter-spacing:.03em!important; }
+html[lang='tr'] #navbar-desktop :is(a,summary) { border-radius:8px; }
+html[lang='tr'] #navbar-desktop > li > a[href='/ilk-turk-devletleri'] { background:var(--neo-accent-soft); color:var(--neo-accent-2)!important; }
+html[lang='tr'] :is(a,button,summary):focus-visible { outline:2px solid var(--neo-accent-2); outline-offset:3px; }
+html[lang='tr'] .article-page-shell .article-detail { border-radius:18px; box-shadow:0 10px 27px #1028280a; }
+html[lang='tr'] .article-page-shell .article-title { line-height:1.14!important; letter-spacing:-.033em!important; }
+html[lang='tr'] .article-page-shell .article-summary { text-wrap:pretty; }
+@media (min-width:761px) {
+  html[lang='tr'] .article-page-shell .article-body { padding-inline:clamp(24px,5vw,62px)!important; }
+}

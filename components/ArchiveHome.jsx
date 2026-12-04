@@ -5,6 +5,7 @@ import { allTurkishPosts, allEnglishPosts } from '../lib/content-collections';
 import { englishTopics } from '../data/en-topics';
 import styles from './ArchiveHome.module.css';
 import ImageCredit from './ImageCredit';
+import QuickArchiveSearch from './QuickArchiveSearch';
 
 const turkishTopics = [
   { title: 'İlk Türk Devletleri', href: '/ilk-turk-devletleri' },
@@ -32,7 +33,13 @@ export default function ArchiveHome({ language = 'tr' }) {
   }
   const topics = en ? englishTopics.map((topic) => ({ title: topic.name, href: `/en/topic/${topic.slug}` })) : turkishTopics;
   const archive = en ? '/en/archive' : '/arsiv';
-  const search = en ? '/en/search' : '/search';
+  const search = '/en/search';
+  const studyTitle = 'İlk Türk Devletleri: kavramlar, kronoloji ve test';
+  const searchEntries = en ? [] : [
+    { title: studyTitle, href: '/ilk-turk-devletleri', terms: `${studyTitle} kut töre kurultay türk kağan göktürk uygur` },
+    ...[...new Map([...guides, ...allPosts].map((post) => [post.primaryPath, post])).values()]
+      .map((post) => ({ href: post.primaryPath, title: post.title, terms: [post.title, ...(post.labels || []), ...(post.searchAliases || [])].join(' ') })),
+  ];
   const tools = en ? [
     { href: '/en/archive', title: 'Browse the archive', note: 'All articles, one place', mark: '01' },
     { href: '/en/topic/undeciphered-scripts', title: 'Ancient scripts', note: 'Signs, languages & evidence', mark: '02' },
@@ -45,12 +52,30 @@ export default function ArchiveHome({ language = 'tr' }) {
   const leadTitle = lead && /karahan[-]?tepe/i.test(lead.primaryPath) ? (en ? 'Karahantepe and the Taş Tepeler sites' : 'Karahan Tepe ve Taş Tepeler') : lead?.title;
 
   return <div className={styles.root} data-archive-home={language} lang={language}>
-    <section className={styles.introduction} aria-labelledby="archive-home-title">
-      <div><h1 id="archive-home-title">{en ? 'A closer look at history.' : 'Tarihi keşfet.'}</h1><p>{en ? 'Archaeology, ancient worlds and the evidence they left behind.' : 'Arkeoloji, uygarlıklar ve geçmişin izleri.'}</p></div>
+    {en ? <section className={styles.introduction} aria-labelledby="archive-home-title">
+      <div><h1 id="archive-home-title">A closer look at history.</h1><p>Archaeology, ancient worlds and the evidence they left behind.</p></div>
       <form className={styles.search} action={search} method="get" role="search">
-        <SearchIcon /><input type="search" name="q" aria-label={en ? 'Search the history archive' : 'Arşivde ara'} placeholder={en ? 'Find a topic or question…' : 'Konu veya soru ara…'} /><button type="submit">{en ? 'Search' : 'Ara'}</button>
+        <SearchIcon /><input type="search" name="q" aria-label="Search the history archive" placeholder="Find a topic or question…" /><button type="submit">Search</button>
       </form>
-    </section>
+    </section> : <>
+      <section className={styles.introduction} aria-labelledby="archive-home-title">
+        <div className={styles.introCopy}>
+          <div className={styles.editorialKicker}>TARİH · ARKEOLOJİ · DERS NOTLARI</div>
+          <h1 id="archive-home-title">Geçmişi keşfet.</h1>
+          <p>Kaynaklı tarih dosyalarını oku, karıştırdığın kavramları öğren, bilgini mini testlerle dene.</p>
+          <QuickArchiveSearch entries={searchEntries} />
+        </div>
+        <div className={styles.heroArt} aria-hidden="true">
+          <Image src={generatedArt.explorerDesk} alt="" fill sizes="(max-width: 760px) 0px, 440px" />
+          <span>ODYOMUH / DİJİTAL TARİH ARŞİVİ</span>
+        </div>
+      </section>
+      <nav className={styles.startGrid} aria-label="Başlangıç yolları">
+        <a className={styles.startStudy} href="/ilk-turk-devletleri"><span>01 / ÇALIŞ</span><strong>İlk Türk Devletleri</strong><small>6 kavram, kronoloji ve açıklamalı test</small><Arrow /></a>
+        <a href="/rehberler"><span>02 / OKU</span><strong>Araştırma rehberleri</strong><small>Tarih ve arkeoloji dosyaları</small><Arrow /></a>
+        <a href="/arsiv"><span>03 / KEŞFET</span><strong>Tüm yazılar</strong><small>{allPosts.length} kaynaklı içerik</small><Arrow /></a>
+      </nav>
+    </>}
     <nav className={styles.topics} aria-label={en ? 'Explore topics' : 'Konuları keşfet'}>{topics.map((topic) => <a key={topic.href} href={topic.href}>{topic.title}</a>)}</nav>
 
     <section className={styles.featureSection} aria-labelledby="feature-title">
